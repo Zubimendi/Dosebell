@@ -75,3 +75,15 @@ A home screen widget, caregiver sharing, tapering schedules, and a backend on Go
 | How is adherence defined? | Taken divided by taken plus skipped plus missed over the window; as-needed doses are excluded. The formula is shown in the app. |
 | How do you test a scheduler? | A fake clock, a fake notification gateway and a seeded random simulation that asserts invariants after every step. |
 | Why generic notification text? | Lock screens can be seen by anyone. Names are opt-in. |
+
+## Implementation status
+
+Pure scheduling, deterministic IDs, dose state transitions, missed-window logic, planning, reconciliation, Drift persistence, dose materialization, and a P0 UI shell are implemented and covered by automated tests. A real Android device was not attached, so closed-app notification delivery and platform battery behavior remain deferred.
+
+### Medium tags
+
+`Flutter` `Mobile Development` `SQLite` `Offline First` `Software Engineering` `Android` `System Design` `DST`
+
+### LinkedIn tags
+
+`#Flutter #Dart #MobileEngineering #OfflineFirst #SQLite #AndroidDev #SystemDesign #SoftwareReliability #MedicationReminder`

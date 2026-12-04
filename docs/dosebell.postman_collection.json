@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Dosebell PocketBase Sync API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8090" },
+    { "key": "email", "value": "device@example.com" },
+    { "key": "password", "value": "change-me" },
+    { "key": "medication_id", "value": "med000000000001" },
+    { "key": "dose_id", "value": "dose00000000001" },
+    { "key": "cursor", "value": "1970-01-01T00:00:00Z" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Sign in",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/users/auth-with-password",
+            "body": { "mode": "raw", "raw": "{\n  \"identity\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medications",
+      "item": [
+        {
+          "name": "Create medication",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/medications/records",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"{{medication_id}}\",\n  \"name\": \"Demo medication\",\n  \"strength_text\": \"Demo 100 mg\",\n  \"form\": \"tablet\",\n  \"schedule\": \"{\\\"type\\\":\\\"daily\\\",\\\"times\\\":[\\\"08:00\\\",\\\"20:00\\\"]}\",\n  \"dose_amount\": 100,\n  \"start_date\": \"2026-12-04\",\n  \"stock_amount\": 1000,\n  \"updated_at\": 1764849600000\n}" }
+          }
+        },
+        {
+          "name": "Update medication",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/medications/records/{{medication_id}}",
+            "body": { "mode": "raw", "raw": "{\n  \"schedule\": \"{\\\"type\\\":\\\"daily\\\",\\\"times\\\":[\\\"09:00\\\"]}\",\n  \"updated_at\": 1764853200000\n}" }
+          }
+        },
+        {
+          "name": "Archive medication",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/medications/records/{{medication_id}}",
+            "body": { "mode": "raw", "raw": "{\n  \"archived_at\": 1764856800000,\n  \"updated_at\": 1764856800000\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dose outcomes",
+      "item": [
+        {
+          "name": "Create Taken dose",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/doses/records",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"{{dose_id}}\",\n  \"medication_id\": \"{{medication_id}}\",\n  \"scheduled_at\": 1764856800000,\n  \"status\": \"taken\",\n  \"taken_at\": 1764857000000,\n  \"amount\": 100,\n  \"updated_at\": 1764857000000\n}" }
+          }
+        },
+        {
+          "name": "Create Skipped dose",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/collections/doses/records",
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"dose00000000002\",\n  \"medication_id\": \"{{medication_id}}\",\n  \"scheduled_at\": 1764856800000,\n  \"status\": \"skipped\",\n  \"amount\": 100,\n  \"updated_at\": 1764857000000\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pull",
+      "item": [
+        {
+          "name": "Pull medication changes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/collections/medications/records?filter=(updated_at%3E%3D%22{{cursor}}%22)&sort=updated,id&perPage=200"
+          }
+        },
+        {
+          "name": "Pull dose outcomes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/collections/doses/records?filter=(updated_at%3E%3D%22{{cursor}}%22)&sort=updated,id&perPage=200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conflict and isolation",
+      "item": [
+        {
+          "name": "Delete medication",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/api/collections/medications/records/{{medication_id}}"
+          }
+        },
+        {
+          "name": "Second account owner isolation",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{second_access_token}}" }],
+            "url": "{{base_url}}/api/collections/medications/records/{{medication_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
