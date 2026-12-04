@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 
-import '../features/today/today_screen.dart';
+import '../features/shell/app_shell.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/today',
@@ -8,7 +8,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/today',
       name: 'today',
-      builder: (context, state) => const TodayScreen(),
+      builder: (context, state) => const AppShell(),
     ),
   ],
 );
